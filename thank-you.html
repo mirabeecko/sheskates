@@ -304,8 +304,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       const raw = localStorage.getItem('sheskates_checkout');
       const order = raw ? JSON.parse(raw) : null;
 
-      const PRICES = { solo: 4900, duo: 7350 };
-      const LABELS = { solo: 'Longboard kemp — 1 osoba', duo: 'Longboard kemp — Já a kámoška' };
+      const PRICES = { solo: 2900, friend1: 4350, friend2: 5800, friend3: 7250 };
+      const LABELS = { solo: 'Longboard kemp — Jen já (1 osoba)', friend1: 'Longboard kemp — Já + 1 kámoška za půlku', friend2: 'Longboard kemp — Já + 2 kámošky za půlku', friend3: 'Longboard kemp — Já + 3 kámošky za půlku' };
 
       // Stripe URL parametry (fallback když localStorage není k dispozici)
       const urlParams = new URLSearchParams(window.location.search);
@@ -533,7 +533,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
 
         <p id="tyReferral" style="font-weight:600;margin-bottom:0.5rem;">Pořiď si parťačku — jede za polovinu</p>
-        <p id="tyReferralText" style="color:var(--text-secondary);font-size:0.9375rem;margin-bottom:1.5rem;">Když pozveš kámošku, platíte jen 7 350 Kč místo 9 800 Kč. <strong style="color:var(--accent);">Akce končí za 48 hodin!</strong></p>
+        <p id="tyReferralText" style="color:var(--text-secondary);font-size:0.9375rem;margin-bottom:1.5rem;">Když pozveš kámošku, jede za polovinu — 1 450 Kč místo 2 900 Kč (max. 3 kámošky).</p>
 
         <div class="thankyou-social">
           <a href="https://www.instagram.com/" target="_blank" rel="noopener" class="share-ig">

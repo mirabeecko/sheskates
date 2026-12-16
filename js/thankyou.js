@@ -64,8 +64,10 @@ async function init() {
   const leadEl    = document.getElementById('thankyouLead');
 
   if (checkoutData) {
-    const variantLabel = checkoutData.variant === 'duo' ? 'Já a kámoška' : '1 osoba';
-    const price = checkoutData.variant === 'duo' ? 7350 : 4900;
+    const PRICE_MAP = { solo: 2900, friend1: 4350, friend2: 5800, friend3: 7250 };
+    const LABEL_MAP = { solo: 'Jen já (1 osoba)', friend1: 'Já + 1 kámoška za půlku', friend2: 'Já + 2 kámošky za půlku', friend3: 'Já + 3 kámošky za půlku' };
+    const variantLabel = LABEL_MAP[checkoutData.variant] || 'Jen já (1 osoba)';
+    const price = PRICE_MAP[checkoutData.variant] || 2900;
 
     variantEl.textContent = variantLabel;
     emailEl.textContent   = checkoutData.email || '—';

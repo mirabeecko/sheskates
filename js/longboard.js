@@ -67,7 +67,7 @@ function bindPixelCta() {
         fbq('track', 'InitiateCheckout', {
           content_name: 'Longboard víkend jaro 2027',
           currency: 'CZK',
-          value: 4900
+          value: 2900
         });
       }
 
@@ -249,10 +249,10 @@ function toggleDuoPrice() {
   const isVisible = card.classList.contains('visible');
   if (isVisible) {
     card.classList.remove('visible');
-    btn.innerHTML = '<span>+ Mám kámošku — ukaž akci za půlku</span>';
+    btn.innerHTML = '<span>+ Kámošky za půlku — max. 3 kamarádky</span>';
   } else {
     card.classList.add('visible');
-    btn.innerHTML = '<span>− Skrýt akci pro dvě</span>';
+    btn.innerHTML = '<span>− Skrýt Kámošky za půlku</span>';
     setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 100);
   }
 }

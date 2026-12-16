@@ -313,7 +313,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         {
           "@type": "Offer",
           "name": "Standardní vstupenka",
-          "price": "4900",
+          "price": "2900",
           "priceCurrency": "CZK"
         },
         {
@@ -727,23 +727,42 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <label>Vyber variantu</label>
               <div class="variant-cards">
                 <label class="variant-card">
-                  <input type="radio" name="variant" value="solo" data-price="4900" data-link="https://buy.stripe.com/bJe6oGbC37rJb5ygnn9EI08" checked>
+                  <input type="radio" name="variant" value="solo" data-price="2900" data-link="https://buy.stripe.com/8x2eV6gDk9Te1CH7oS43S05" checked>
                   <span class="radio-circle"></span>
                   <div class="variant-info">
-                    <div class="variant-title">1 osoba</div>
-                    <div class="variant-price">4 900 Kč · 2 dny / 1 noc</div>
+                    <div class="variant-title">Jen já</div>
+                    <div class="variant-price">2 900 Kč · 2 dny / 2 noci</div>
                   </div>
                   <span class="variant-badge">Standard</span>
                 </label>
                 <label class="variant-card">
-                  <input type="radio" name="variant" value="duo" data-price="7350" data-link="https://buy.stripe.com/00wfZggWn8vNa1udbb9EI09">
+                  <input type="radio" name="variant" value="friend1" data-price="4350" data-link="https://buy.stripe.com/cNicMY2Mu8Pa0yD9x043S06">
                   <span class="radio-circle"></span>
                   <div class="variant-info">
-                    <div class="variant-title">Já a kámoška <span style="color:var(--accent);font-weight:700;">· Končí za 48 h!</span></div>
-                    <div class="variant-price">7 350 Kč · ušetříte 2 450 Kč</div>
+                    <div class="variant-title">Já + 1 kámoška za půlku</div>
+                    <div class="variant-price">4 350 Kč · 2 900 + 1 450 Kč</div>
                   </div>
-                  <span class="variant-badge">Akce</span>
+                  <span class="variant-badge">2 osoby</span>
                 </label>
+                <label class="variant-card">
+                  <input type="radio" name="variant" value="friend2" data-price="5800" data-link="https://buy.stripe.com/dRm00c72K1mIa9daB443S07">
+                  <span class="radio-circle"></span>
+                  <div class="variant-info">
+                    <div class="variant-title">Já + 2 kámošky za půlku</div>
+                    <div class="variant-price">5 800 Kč · 2 900 + 2× 1 450 Kč</div>
+                  </div>
+                  <span class="variant-badge">3 osoby</span>
+                </label>
+                <label class="variant-card">
+                  <input type="radio" name="variant" value="friend3" data-price="7250" data-link="https://buy.stripe.com/5kQ14g72Kc1m0yDbF843S08">
+                  <span class="radio-circle"></span>
+                  <div class="variant-info">
+                    <div class="variant-title">Já + 3 kámošky za půlku</div>
+                    <div class="variant-price">7 250 Kč · 2 900 + 3× 1 450 Kč</div>
+                  </div>
+                  <span class="variant-badge">4 osoby</span>
+                </label>
+                <p class="variant-note" style="font-size:.85rem;color:var(--text-light-muted);margin:.5rem 0 0;">Kámošky za půlku: každá další účastnice platí polovinu (1 450 Kč místo 2 900 Kč), max. 3 kámošky.</p>
               </div>
             </div>
 
@@ -768,11 +787,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <input type="tel" id="phone" name="phone" placeholder="+420 777 888 999" required>
             </div>
 
-            <!-- Kámoška — zobrazí se jen při variantě "duo" -->
+            <!-- Kámošky — zobrazí se u variant friend1–friend3 -->
             <div class="form-group friend-fields" id="friendFields" style="display:none;">
               <div style="border-top:1px solid rgba(255,255,255,0.1);padding-top:1.25rem;margin-top:0.5rem;">
-                <label for="friendName" style="color:var(--accent);margin-bottom:0.75rem;display:block;">Kdo jede s tebou? <span style="font-weight:400;color:var(--text-light-muted)">(nepovinné)</span></label>
-                <input type="text" id="friendName" name="friendName" placeholder="Jméno kámošky — doplníš i později">
+                <label for="friendName" style="color:var(--accent);margin-bottom:0.75rem;display:block;">Jména kámošek <span style="font-weight:400;color:var(--text-light-muted)">(nepovinné — doplníš i později)</span></label>
+                <input type="text" id="friendName" name="friendName" placeholder="Např. Jana, Petra, Eva">
               </div>
             </div>
 
@@ -788,7 +807,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
             <div class="checkout-submit">
               <button type="submit" class="btn-primary btn-xl" id="submitBtn">
-                Pokračovat k platbě · <span id="btnPrice">4 900 Kč</span>
+                Pokračovat k platbě · <span id="btnPrice">2 900 Kč</span>
               </button>
               <p class="error-msg" id="formError"></p>
             </div>
@@ -808,16 +827,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <span id="summaryTerm" style="font-weight:600;color:var(--accent);">vyber termín</span>
           </div>
           <div class="summary-line">
-            <span id="summaryVariant">1 osoba</span>
-            <span id="summaryPrice">4 900 Kč</span>
+            <span id="summaryVariant">Jen já (1 osoba)</span>
+            <span id="summaryPrice">2 900 Kč</span>
           </div>
           <div class="summary-line" id="discountLine" style="display:none;">
-            <span>Akce pro dvě</span>
-            <span class="discount">− 2 450 Kč</span>
+            <span>Kámošky za půlku</span>
+            <span class="discount" id="discountValue">− 1 450 Kč</span>
           </div>
           <div class="summary-line total">
             <span>Celkem</span>
-            <span id="summaryTotal">4 900 Kč</span>
+            <span id="summaryTotal">2 900 Kč</span>
           </div>
 
           <div class="summary-guarantee">
@@ -841,6 +860,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="container footer-inner">
       <p class="footer-logo"><img src="assets/logo.png" alt="SheSkates" class="footer-logo-img"></p>
       <p id="year">© 2026 sheskates.cz · Vyrobeno s 🔥 pro ženy.</p>
+      <p class="footer-legal">Provozovatel: Tělovýchovná jednota Krupka z.s., IČO 46070516, Husitská 191/8, 417 41 Krupka · <a href="podminky.html">Obchodní podmínky</a> · <a href="mailto:ahoj@sheskates.cz">ahoj@sheskates.cz</a></p>
     </div>
   </footer>
 
@@ -880,6 +900,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     #wd24-bar { padding: 8px 12px; font-size: 10px; }
     #wd24-bar a { font-size: 11px; }
   }
+  </style>
+  <style>
+  .site-footer { padding-bottom: 5.5rem; }
+  .footer-legal { font-size: .78rem; color: var(--text-light-muted); line-height: 1.6; max-width: 46rem; margin: 0 auto; }
+  .footer-legal a { color: var(--text-light-muted); text-decoration: underline; }
   </style>
   <div id="wd24-bar">
     Web&nbsp;vytvořil&nbsp;

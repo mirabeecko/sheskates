@@ -16,9 +16,19 @@ const EVENT_ID = 'sheskates-longboard-2027';
 const GATEWAY_TIMEOUT_MS = 4500;
 
 const PAYMENT_LINKS = {
-  solo: 'https://buy.stripe.com/bJe6oGbC37rJb5ygnn9EI08',
-  duo:  'https://buy.stripe.com/00wfZggWn8vNa1udbb9EI09',
+  solo:    'https://buy.stripe.com/8x2eV6gDk9Te1CH7oS43S05',   // 2 900 Kč — 1 osoba
+  friend1: 'https://buy.stripe.com/cNicMY2Mu8Pa0yD9x043S06',   // 4 350 Kč — 1 + 1 kámoška za půlku
+  friend2: 'https://buy.stripe.com/dRm00c72K1mIa9daB443S07',   // 5 800 Kč — 1 + 2 kámošky za půlku
+  friend3: 'https://buy.stripe.com/5kQ14g72Kc1m0yDbF843S08',   // 7 250 Kč — 1 + 3 kámošky za půlku
 };
+const VARIANT_LABELS = {
+  solo:    'Jen já (1 osoba)',
+  friend1: 'Já + 1 kámoška za půlku (2 osoby)',
+  friend2: 'Já + 2 kámošky za půlku (3 osoby)',
+  friend3: 'Já + 3 kámošky za půlku (4 osoby)',
+};
+const VARIANT_PEOPLE = { solo: 1, friend1: 2, friend2: 3, friend3: 4 };
+const VARIANT_NORMAL = { solo: 2900, friend1: 5800, friend2: 8700, friend3: 11600 };
 
 // Termíny — musí odpovídat konfiguraci gateway (data/form-gateway.json)
 const TERMS = {
@@ -60,18 +70,23 @@ function updateVariantUI() {
   const selected = document.querySelector('input[name="variant"]:checked');
   if (!selected) return;
   const price  = parseInt(selected.dataset.price, 10);
-  const label  = selected.value === 'solo' ? '1 osoba' : 'Já a kámoška';
-  const isDuo  = selected.value === 'duo';
+  const label  = VARIANT_LABELS[selected.value] || 'Jen já (1 osoba)';
+  const withFriends = selected.value !== 'solo';
 
   document.getElementById('btnPrice').textContent       = formatPrice(price);
   document.getElementById('summaryVariant').textContent = label;
-  document.getElementById('summaryPrice').textContent   = formatPrice(isDuo ? 9800 : price);
+  document.getElementById('summaryPrice').textContent   = formatPrice(price);
   document.getElementById('summaryTotal').textContent   = formatPrice(price);
-  document.getElementById('discountLine').style.display = isDuo ? 'flex' : 'none';
+  document.getElementById('discountLine').style.display = withFriends ? 'flex' : 'none';
+  if (withFriends) {
+    const normal = VARIANT_NORMAL[selected.value] || price;
+    const dv = document.getElementById('discountValue');
+    if (dv) dv.textContent = '− ' + formatPrice(normal - price);
+  }
 
   const friendFields = document.getElementById('friendFields');
   if (friendFields) {
-    friendFields.style.display = isDuo ? 'block' : 'none';
+    friendFields.style.display = withFriends ? 'block' : 'none';
   }
 }
 
@@ -86,7 +101,7 @@ if (urlTerm && TERMS[urlTerm]) {
   if (t) t.checked = true;
 }
 const urlVariant = urlParams.get('variant');
-if (urlVariant && (urlVariant === 'solo' || urlVariant === 'duo')) {
+if (urlVariant && PAYMENT_LINKS[urlVariant]) {
   const target = document.querySelector(`input[name="variant"][value="${urlVariant}"]`);
   if (target) target.checked = true;
 }
@@ -162,8 +177,8 @@ form.addEventListener('submit', async (e) => {
   submitBtn.disabled = true;
 
   try {
-    const osob   = data.variant === 'duo' ? 2 : 1;
-    const amount = data.variant === 'solo' ? 4900 : 7350;
+    const osob   = VARIANT_PEOPLE[data.variant] || 1;
+    const amount = parseInt(selected && selected.dataset.price ? selected.dataset.price : '2900', 10);
 
     const notesParts = [];
     if (data.notes) notesParts.push(data.notes);
@@ -211,7 +226,7 @@ form.addEventListener('submit', async (e) => {
     // GTM dataLayer — begin_checkout
     const checkoutValue = amount;
     const checkoutItem = {
-      item_name: data.variant === 'solo' ? 'Longboard kemp — 1 osoba' : 'Longboard kemp — Já a kámoška',
+      item_name: 'Longboard kemp — ' + (VARIANT_LABELS[data.variant] || 'Jen já (1 osoba)'),
       item_id: 'longboard_' + data.variant,
       item_variant: data.termLabel,
       price: checkoutValue,
